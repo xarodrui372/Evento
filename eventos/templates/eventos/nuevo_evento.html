@@ -1,0 +1,22 @@
+{% extends 'eventos/base.html' %}
+
+{% block contenido %}
+<h1>Nuevo evento</h1>
+<form action="" method="post">
+  {% csrf_token %}
+  <p>
+    <label for="nombre">Nombre:</label>
+    <input type="text" name="nombre" id="nombre">
+  </p>
+  <p>
+    <label for="direccion">Dirección:</label>
+    <input type="text" name="direccion" id="direccion">
+  </p>
+  <p>
+    <label for="aforo">Aforo:</label>
+    <input type="number" name="aforo" id="aforo">
+  </p>
+  <button type="submit">Crear Evento</button>
+</form>
+{{mensaje}}
+{% endblock %}
