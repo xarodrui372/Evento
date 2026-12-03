@@ -9,7 +9,7 @@ def buscar_eventos(request):
     if nombre:
         eventos = eventos.filter(nombre__icontains=nombre)
 
-    return render(request, "eventos/buscar_eventos.html", {'eventos': eventos, 'nombre': nombre})
+    return render(request, "eventos/buscar_eventos.html", {'eventos': eventos})
 
 def nuevo_evento(request):
     mensaje = ''
