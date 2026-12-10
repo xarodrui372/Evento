@@ -1,0 +1,13 @@
+{% extends 'eventos/base.html' %}
+
+{% block contenido %}
+<h1> {% if action == 'edit' %} Editar {% else %} Nuevo {% endif %} Evento</h1>
+<form action="" method="post">
+  {% csrf_token %}
+
+  {{ formulario.as_p }}
+  <button type="submit"> {% if action == 'edit' %} Editar {% else %}Crear {% endif %} Evento</button>
+</form>
+{{mensaje}}
+<p><a href="{% url 'buscar_eventos' %}" target="_blank"></a></p>
+{% endblock %}

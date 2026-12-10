@@ -4,4 +4,6 @@ from . import views
 urlpatterns = [
     path('', views.buscar_eventos, name='buscar_eventos'),
     path('evento/nuevo', views.nuevo_evento, name='nuevo_evento'),
+    path('evento/editar/<int:pk>', views.editarEvento, name='editarEvento'),
+    path('contacto/nuevo', views.contacto, name='contacto'),
 ]
