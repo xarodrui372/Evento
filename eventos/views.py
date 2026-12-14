@@ -15,7 +15,7 @@ def buscar_eventos(request):
 
 def nuevo_evento(request):
     if request.method == 'POST':
-        formulario = EventoForm(request.POST)
+        formulario = EventoForm(request.POST, request.FILES)
         if formulario.is_valid():
             # nombre = formulario.cleaned_data['nombre']
             # direccion = formulario.cleaned_data['direccion']
@@ -26,7 +26,7 @@ def nuevo_evento(request):
             #     aforo=aforo
             # )
             formulario.save()
-            messages.sucess(request, 'Evento creado correctamente')
+            messages.success(request, 'Evento creado correctamente')
             return redirect('buscar_eventos')
     else:
         formulario = EventoForm()
@@ -50,11 +50,11 @@ def nuevo_evento(request):
 def editarEvento(request, pk):
     evento = get_object_or_404(Evento, pk=pk)
     if request.method == 'POST':
-        formulario.EventoForm(request.POST, instance=evento)
+        formulario = EventoForm(request.POST, request.FILES ,instance=evento)
         if formulario.is_valid():
             formulario.save()
-            messages.sucess(request, 'Evento actualizado correctamente')
-            return redirect('buscar_eventos')
+            messages.success(request, 'Evento actualizado correctamente')
+            return redirect('detalleEvento', pk=evento.pk)
     else:
         formulario = EventoForm(instance=evento)
     return render(request, 'eventos/evento_form.html', {'formulario': formulario, 'action': 'edit'})
@@ -67,10 +67,21 @@ def contacto(request):
             contacto.usuario_creacion = request.user
             contacto.fecha_creacion = timezone.now()
             contacto.save()
-            messages.sucess(request, 'Mensaje enviado')
+            messages.success(request, 'Mensaje enviado')
             return redirect('buscar_eventos')
     else:
         formulario = ContactoForm()
     return render(request, 'eventos/contacto.html', {'formulario': formulario})
-    
 
+def detalleEvento(request, pk):
+    evento = get_object_or_404(Evento, pk=pk)
+    formulario = EventoForm(instance=evento)
+    return render(request, 'eventos/evento_form.html', {'formulario': formulario, 'action': 'detail'})
+
+def eliminarEvento(request, pk):
+    evento = get_object_or_404(Evento, pk=pk)
+    if request.method == 'POST':
+        evento.delete()
+        messages.success(request, 'Evento eliminado correctamente')
+        return redirect('buscar_eventos')
+    return render(request, 'eventos/eliminar_evento.html', {'evento': evento})

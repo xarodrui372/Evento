@@ -1,13 +1,27 @@
 {% extends 'eventos/base.html' %}
-
+{% load static %}
 {% block contenido %}
-<h1> {% if action == 'edit' %} Editar {% else %} Nuevo {% endif %} Evento</h1>
-<form action="" method="post">
+<h1> {% if action == 'edit' %} Editar {% elif action == 'detail' %} Detalle {% else %} Nuevo {% endif %} Evento</h1>
+
+{% if formulario.instance.imagen %}
+<img src="{{ formulario.instance.imagen.url }}" alt="{{ formulario.instance.nombre}}" width="300">
+{% else %}
+<img src="{% static 'img/default.jpeg' %}" alt="Imágen por defecto" width="300">
+{% endif %}
+
+<form action="" method="post" enctype="multipart/form-data">
   {% csrf_token %}
 
-  {{ formulario.as_p }}
-  <button type="submit"> {% if action == 'edit' %} Editar {% else %}Crear {% endif %} Evento</button>
+  {% if action == 'detail' %}<fieldset disabled>{% endif %}
+    {{ formulario.as_p }}
+    {% if action == 'detail' %}</fieldset>{% endif %}
+  {% if action == 'detail' %}
+  <a href="{% url 'editarEvento' pk=formulario.instance.pk%}">Editar</a>
+  <a href="{% url 'eliminarEvento' pk=formulario.instance.pk %}">Eliminar</a>
+  {% else %}
+  <button type="submit"> {% if action == 'edit' %} Actualizar {% else %}Crear {% endif %} Evento</button>
+  {% endif %}
 </form>
-{{mensaje}}
-<p><a href="{% url 'buscar_eventos' %}" target="_blank"></a></p>
+{{message}}
+<p><a href="{% url 'buscar_eventos' %}" target="_blank">Volver a eventos</a></p>
 {% endblock %}

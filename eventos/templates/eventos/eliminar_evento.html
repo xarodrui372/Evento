@@ -1,0 +1,12 @@
+{% extends 'eventos/base.html' %}
+
+{% block contenido %}
+<h1>Eliminar evento</h1>
+<form action="" method="post">
+  {% csrf_token %}
+  <p>¿Estás seguro de eliminar el evento {{evento.nombre}}?</p>
+  <button type="submit">Eliminar</button>
+</form>
+{{message}}
+<p><a href="{% url 'buscar_eventos' %}" target="_blank">Volver a eventos</a></p>
+{% endblock %}
